@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VELTA Aerostructures — Precision Components for Flight</title>
+  <meta name="description" content="VELTA engineers and manufactures flight-critical components for commercial, defense and space aviation." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script type="importmap">
+    { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    } }
+  </script>
+</head>
+<body class="is-loading">
+
+  <!-- ================= LOADER ================= -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <div class="loader-brand"><span class="dot">&#9679;</span> VELTA</div>
+      <div class="loader-count"><span class="loader-num">0</span><span class="loader-pct">%</span></div>
+    </div>
+    <div class="loader-bar"><span></span></div>
+  </div>
+
+  <!-- ================= HEADER ================= -->
+  <header class="header" data-theme="dark">
+    <div class="header-inner">
+      <a href="#top" class="header-logo" aria-label="VELTA">
+        <svg viewBox="0 0 132 28" fill="none" aria-hidden="true">
+          <path d="M0 2h7.4l6.9 18.2L21.2 2h7.3L18 26h-7.4L0 2Z" fill="currentColor"/>
+          <path d="M32 2h19v5.4H38.6v3.9h11.6v5.3H38.6v4h12.6V26H32V2Z" fill="currentColor"/>
+          <path d="M55.8 2h6.6v18.4H74V26H55.8V2Z" fill="currentColor"/>
+          <path d="M75.6 2h21.2v5.6h-7.3V26h-6.6V7.6h-7.3V2Z" fill="currentColor"/>
+          <path d="M106.6 2h7.4L124.6 26h-7l-1.9-4.6h-10.9L102.9 26H96L106.6 2Zm7 14.2-3.5-8.7-3.4 8.7h6.9Z" fill="currentColor"/>
+          <circle cx="129" cy="23.5" r="2.5" fill="#fb290e"/>
+        </svg>
+      </a>
+
+      <nav class="header-nav" aria-label="Main">
+        <ul class="header-nav-list">
+          <li class="header-nav-item has-dropdown" data-menu="company">
+            <a href="#company" class="header-nav-link is-text-roll"><span class="text-roll" data-roll>Company</span></a>
+          </li>
+          <li class="header-nav-item has-dropdown" data-menu="components">
+            <a href="#components" class="header-nav-link is-text-roll"><span class="text-roll" data-roll>Components</span></a>
+          </li>
+          <li class="header-nav-item has-dropdown" data-menu="services">
+            <a href="#services" class="header-nav-link is-text-roll"><span class="text-roll" data-roll>Services</span></a>
+          </li>
+          <li class="header-nav-item">
+            <a href="#insights" class="header-nav-link is-text-roll"><span class="text-roll" data-roll>Insights</span></a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#contact" class="header-contact is-text-roll magnetic"><span class="text-roll" data-roll>Contact</span></a>
+        <button type="button" class="header-burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+      </div>
+    </div>
+
+    <!-- dropdowns -->
+    <div class="header-dropdowns">
+      <div class="header-dropdown" data-dropdown="company">
+        <ul class="dd-list dd-cols-3">
+          <li><a href="#company" class="dd-link"><span class="dd-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></span><span class="dd-text"><span class="title">Meet VELTA</span><span class="sub">35 years of flight-critical engineering.</span></span></a></li>
+          <li><a href="#careers" class="dd-link"><span class="dd-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><span class="dd-text"><span class="title">Careers</span><span class="sub">Engineer what flies next.</span></span></a></li>
+          <li><a href="#partners" class="dd-link"><span class="dd-icon"><svg viewBox="0 0 24 24"><path d="M3 12l4-4 5 5 4-4 5 5"/><path d="M3 19h18"/></svg></span><span class="dd-text"><span class="title">Partners</span><span class="sub">OEMs, airlines and agencies we serve.</span></span></a></li>
+        </ul>
+      </div>
+      <div class="header-dropdown header-dropdown-mega" data-dropdown="components">
+        <div class="dd-media"><img src="assets/img/engine.jpg" alt="" /><span class="dd-media-cap">New · LP Turbine Blade Gen-4</span></div>
+        <ul class="dd-list dd-cols-2">
+          <li><a href="#components" class="dd-link"><span class="dd-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 3v7M12 14v7M3 12h7M14 12h7"/></svg></span><span class="dd-text"><span class="title">Propulsion</span><span class="sub">Blades, vanes, casings & shafts.</span></span></a></li>
+          <li><a href="#components" class="dd-link"><span class="dd-icon"><svg viewBox="0 0 24 24"><path d="M2 14l20-6-6 12-3-5-11-1Z"/></svg></span><span class="dd-text"><span class="title">Aerostructures</span><span class="sub">Ribs, spars, brackets & fittings.</span></span></a></li>
+          <li><a href="#components" class="dd-link"><span class="dd-icon"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/></svg></span><span class="dd-text"><span class="title">Avionics Hardware</span><span class="sub">Enclosures, racks & heat sinks.</span></span></a></li>
+          <li><a href="#components" class="dd-link"><span class="dd-icon"><svg viewBox="0 0 24 24"><path d="M12 3v18M7 8l5-5 5 5M7 16l5 5 5-5"/></svg></span><span class="dd-text"><span class="title">Landing Systems</span><span class="sub">Actuators, pistons & axles.</span></span></a></li>
+          <li><a href="#components" class="dd-link"><span class="dd-icon"><svg viewBox="0 0 24 24"><path d="M4 12h16M4 6h16M4 18h10"/></svg></span><span class="dd-text"><span class="title">Hydraulics</span><span class="sub">Manifolds, valves & fluid lines.</span></span></a></li>
+          <li><a href="#components" class="dd-link"><span class="dd-icon"><svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21l2-7.5L2 9h7l3-7Z"/></svg></span><span class="dd-text"><span class="title">Space & Defense</span><span class="sub">Qualified for extreme envelopes.</span></span></a></li>
+        </ul>
+      </div>
+      <div class="header-dropdown" data-dropdown="services">
+        <ul class="dd-list dd-cols-3">
+          <li><div class="dd-group"><span class="title">Engineering</span><a href="#services">Design for Manufacture</a><a href="#services">Structural Analysis (FEA)</a><a href="#services">Rapid Prototyping</a></div></li>
+          <li><div class="dd-group"><span class="title">Manufacturing</span><a href="#services">5-Axis CNC Machining</a><a href="#services">Additive Manufacturing</a><a href="#services">Surface Treatment</a></div></li>
+          <li><div class="dd-group"><span class="title">Assurance</span><a href="#services">NDT & Inspection</a><a href="#services">MRO Support</a><a href="#services">Certification</a></div></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <!-- mobile menu -->
+  <div class="mobile-menu" aria-hidden="true">
+    <ul>
+      <li><a href="#company">Company</a></li>
+      <li><a href="#components">Components</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#insights">Insights</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <p class="mobile-menu-foot"><span class="dot">&#9679;</span> Bandung · Toulouse · Seattle</p>
+  </div>
+
+  <main id="top">
+
+    <!-- ================= HERO (comp-1) ================= -->
+    <section class="hero">
+      <div class="hero-media">
+        <img src="assets/img/hero.jpg" alt="" class="hero-img" />
+        <div class="hero-grain"></div>
+        <div class="hero-shade"></div>
+      </div>
+      <div class="container hero-inner">
+        <div class="hero-head">
+          <span class="hero-line"></span>
+          <h1 class="hero-title split-lines">Precision Parts<br />Flight-Proven Systems</h1>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-card-slider">
+            <a href="#components" class="hero-card-item is-active">
+              <div class="hero-card-media"><img src="assets/img/blade.jpg" alt="" /></div>
+              <div class="hero-card-text"><p>LP Turbine Blade Gen-4</p></div>
+            </a>
+            <a href="#components" class="hero-card-item">
+              <div class="hero-card-media"><img src="assets/img/wing.jpg" alt="" /></div>
+              <div class="hero-card-text"><p>Ti-6Al-4V Wing Rib Assembly</p></div>
+            </a>
+            <a href="#components" class="hero-card-item">
+              <div class="hero-card-media"><img src="assets/img/cnc.jpg" alt="" /></div>
+              <div class="hero-card-text"><p>5-Axis Machined Engine Mount</p></div>
+            </a>
+            <a href="#components" class="hero-card-item">
+              <div class="hero-card-media"><img src="assets/img/cockpit.jpg" alt="" /></div>
+              <div class="hero-card-text"><p>Avionics Rack ARINC 600</p></div>
+            </a>
+          </div>
+          <div class="hero-card-progress">
+            <button type="button" class="is-active" aria-label="Slide 1"><span></span></button>
+            <button type="button" aria-label="Slide 2"><span></span></button>
+            <button type="button" aria-label="Slide 3"><span></span></button>
+            <button type="button" aria-label="Slide 4"><span></span></button>
+          </div>
+        </div>
+
+        <a href="#performance" class="hero-scroll" aria-label="Scroll down">
+          <svg viewBox="0 0 16 24" fill="none"><rect x="1" y="1" width="14" height="22" rx="7" stroke="currentColor"/><circle class="hero-scroll-dot" cx="8" cy="7" r="1.6" fill="currentColor"/></svg>
+        </a>
+
+        <div class="hero-meta">
+          <span>N 6°54′ / E 107°36′</span>
+          <span class="hero-meta-alt">ALT <b class="alt-num">35,000</b> FT</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PERFORMANCE (comp-2) — 3D turbine ================= -->
+    <section class="perf" id="performance">
+      <div class="perf-stage">
+        <div class="perf-sticky">
+          <div class="perf-marquee" aria-hidden="true">
+            <div class="perf-marquee-track">
+              <span>Precision &amp; Reliability</span><span>Precision &amp; Reliability</span>
+            </div>
+          </div>
+          <canvas class="perf-canvas" aria-label="Rotating 3D jet engine fan"></canvas>
+
+          <div class="perf-callouts">
+            <div class="callout" data-at="0.28" style="--x:14%;--y:28%">
+              <span class="callout-k">01 / Fan Blade</span>
+              <span class="callout-v">Ti-6Al-4V · ±5 µm</span>
+            </div>
+            <div class="callout callout-r" data-at="0.42" style="--x:72%;--y:22%">
+              <span class="callout-k">02 / Spinner Cone</span>
+              <span class="callout-v">CFRP · 1.2 kg</span>
+            </div>
+            <div class="callout" data-at="0.56" style="--x:10%;--y:66%">
+              <span class="callout-k">03 / Nacelle Ring</span>
+              <span class="callout-v">Inconel 718 · 650 °C</span>
+            </div>
+            <div class="callout callout-r" data-at="0.7" style="--x:74%;--y:62%">
+              <span class="callout-k">04 / Disk Hub</span>
+              <span class="callout-v">12,000 RPM rated</span>
+            </div>
+          </div>
+
+          <div class="perf-hud">
+            <div class="perf-hud-row"><span>RPM</span><b class="hud-rpm">0</b></div>
+            <div class="perf-hud-row"><span>THRUST</span><b class="hud-thrust">0.0</b><i>kN</i></div>
+            <div class="perf-hud-bar"><span></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="container">
+        <div class="perf-content">
+          <p class="perf-desc reveal-up">Flight-critical components for propulsion, structures and avionics — engineered, machined and certified in-house.</p>
+          <div class="reveal-up"><a href="#components" class="button magnetic is-text-roll"><span class="text-roll" data-roll>Details</span><i class="button-arrow"><svg viewBox="0 0 12 12"><path d="M1 6h10M6.5 1.5 11 6l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></i></a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MEET (comp-3) ================= -->
+    <section class="meet" id="company">
+      <div class="meet-band">
+        <div class="meet-media"><img src="assets/img/sky.jpg" alt="" /></div>
+        <div class="meet-inner">
+          <div class="label label-light reveal-words"><i class="dot">&#9679;</i><span>Meet VELTA</span></div>
+          <div class="meet-grid">
+            <div class="meet-col"><h2 class="meet-title split-words">We are VELTA, we engineer the parts that keep aircraft in the sky.</h2></div>
+            <div class="meet-col">
+              <p class="meet-text reveal-up">An independent aerospace supplier delivering certified components to OEMs, Tier-1s and MRO providers across 40 countries.</p>
+              <div class="reveal-up"><a href="#company" class="button button-light magnetic is-text-roll"><span class="text-roll" data-roll>Details</span><i class="button-arrow"><svg viewBox="0 0 12 12"><path d="M1 6h10M6.5 1.5 11 6l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></i></a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="container">
+        <div class="meet-figure clip-reveal"><img src="assets/img/hangar.jpg" alt="Aircraft in hangar" data-parallax="0.12" /></div>
+      </div>
+    </section>
+
+    <!-- ================= STATS ================= -->
+    <section class="stats">
+      <div class="container">
+        <div class="label reveal-words"><i class="dot">&#9679;</i><span>By the numbers</span></div>
+        <h2 class="stats-title split-words">Three decades of parts that never ask for attention.</h2>
+        <div class="stats-grid">
+          <div class="stat reveal-up"><span class="stat-num" data-count="35">0</span><span class="stat-unit">yrs</span><p>Engineering heritage since 1990</p></div>
+          <div class="stat reveal-up"><span class="stat-num" data-count="1.8" data-dec="1">0</span><span class="stat-unit">M+</span><p>Components in active service</p></div>
+          <div class="stat reveal-up"><span class="stat-num" data-count="99.98" data-dec="2">0</span><span class="stat-unit">%</span><p>First-pass quality yield</p></div>
+          <div class="stat reveal-up"><span class="stat-num" data-count="40">0</span><span class="stat-unit">+</span><p>Countries with VELTA on board</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= WHAT WE DO (comp-4) ================= -->
+    <section class="wwd" id="services">
+      <div class="container">
+        <div class="wwd-card reveal-up">
+          <svg class="wwd-shape" viewBox="0 0 645 680" fill="none" aria-hidden="true"><path d="M-40 680 C 120 520, 260 420, 645 380" stroke="rgba(255,255,255,.06)"/><path d="M-40 600 C 120 460, 300 330, 645 300" stroke="rgba(255,255,255,.05)"/><path d="M-40 520 C 140 400, 320 260, 645 220" stroke="rgba(255,255,255,.04)"/><circle cx="160" cy="180" r="140" stroke="rgba(255,255,255,.05)"/><circle cx="160" cy="180" r="90" stroke="rgba(255,255,255,.05)"/></svg>
+          <div class="wwd-content">
+            <div class="wwd-head">
+              <div class="label label-light"><i class="dot">&#9679;</i><span>What we do</span></div>
+              <div class="wwd-nav">
+                <button type="button" class="wwd-prev" aria-label="Previous"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19.5" fill="none" stroke="currentColor" stroke-opacity=".3"/><path d="M23 14l-6 6 6 6" fill="none" stroke="currentColor"/></svg></button>
+                <button type="button" class="wwd-next" aria-label="Next"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19.5" fill="none" stroke="currentColor" stroke-opacity=".3"/><path d="M17 14l6 6-6 6" fill="none" stroke="currentColor"/></svg></button>
+                <span class="wwd-count"><b>01</b> / 03</span>
+              </div>
+            </div>
+            <div class="wwd-line"><span></span></div>
+            <div class="wwd-slides">
+              <div class="wwd-slide is-active">
+                <h3 class="wwd-title">Engineering</h3>
+                <p class="wwd-desc">From concept to certified drawing: design-for-manufacture, FEA, CFD and digital twins that shorten qualification by months.</p>
+              </div>
+              <div class="wwd-slide">
+                <h3 class="wwd-title">Manufacturing</h3>
+                <p class="wwd-desc">5-axis machining, metal additive manufacturing and special processes under one roof — titanium, Inconel and aerospace aluminium.</p>
+              </div>
+              <div class="wwd-slide">
+                <h3 class="wwd-title">Assurance</h3>
+                <p class="wwd-desc">Full traceability, NDT, first article inspection and MRO support that keep every serial number airworthy for its entire life.</p>
+              </div>
+            </div>
+            <div class="wwd-button"><a href="#services" class="button button-light magnetic is-text-roll"><span class="text-roll" data-roll>Explore</span><i class="button-arrow"><svg viewBox="0 0 12 12"><path d="M1 6h10M6.5 1.5 11 6l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></i></a></div>
+          </div>
+          <div class="wwd-media">
+            <img class="is-active" src="assets/img/engineer.jpg" alt="" />
+            <img src="assets/img/cnc.jpg" alt="" />
+            <img src="assets/img/engine.jpg" alt="" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= COMPONENTS (comp-5) ================= -->
+    <section class="products" id="components">
+      <div class="container">
+        <div class="products-head">
+          <div class="label reveal-words"><i class="dot">&#9679;</i><span>Our Components</span></div>
+          <p class="products-desc reveal-up">Six product families, one standard: every part ships with a digital birth certificate and a lifetime of data behind it.</p>
+        </div>
+        <div class="products-list">
+          <a href="#components" class="product reveal-up tilt">
+            <div class="product-media"><img src="assets/img/engine.jpg" alt="" /><span class="product-tag">AS9100D</span></div>
+            <h3 class="product-title"><span>Propulsion</span><i>→</i></h3>
+          </a>
+          <a href="#components" class="product reveal-up tilt">
+            <div class="product-media"><img src="assets/img/wing.jpg" alt="" /><span class="product-tag">EASA 21G</span></div>
+            <h3 class="product-title"><span>Aerostructures</span><i>→</i></h3>
+          </a>
+          <a href="#components" class="product reveal-up tilt">
+            <div class="product-media"><img src="assets/img/cockpit.jpg" alt="" /><span class="product-tag">DO-160G</span></div>
+            <h3 class="product-title"><span>Avionics Hardware</span><i>→</i></h3>
+          </a>
+          <a href="#components" class="product reveal-up tilt">
+            <div class="product-media"><img src="assets/img/gear.jpg" alt="" /><span class="product-tag">FAA PMA</span></div>
+            <h3 class="product-title"><span>Landing Systems</span><i>→</i></h3>
+          </a>
+          <a href="#components" class="product reveal-up tilt">
+            <div class="product-media"><img src="assets/img/parts.jpg" alt="" /><span class="product-tag">NADCAP</span></div>
+            <h3 class="product-title"><span>Hydraulics</span><i>→</i></h3>
+          </a>
+          <a href="#components" class="product reveal-up tilt">
+            <div class="product-media"><img src="assets/img/space.jpg" alt="" /><span class="product-tag">ECSS-Q</span></div>
+            <h3 class="product-title"><span>Space &amp; Defense</span><i>→</i></h3>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PARTNERS marquee (comp-6) ================= -->
+    <section class="partners" id="partners">
+      <div class="container">
+        <div class="label reveal-words"><i class="dot">&#9679;</i><span>Trusted on board</span></div>
+      </div>
+      <div class="partners-marquee">
+        <div class="partners-track">
+          <div class="partners-group">
+            <span class="wm wm-1">NORDWIND</span><span class="wm wm-2">aerolux</span><span class="wm wm-3">KAPPA&nbsp;JET</span><span class="wm wm-4">Solaris Space</span><span class="wm wm-5">MERIDIAN</span><span class="wm wm-6">orbitra</span><span class="wm wm-1">HALCYON AIR</span><span class="wm wm-3">VANTA&nbsp;MRO</span>
+          </div>
+          <div class="partners-group" aria-hidden="true">
+            <span class="wm wm-1">NORDWIND</span><span class="wm wm-2">aerolux</span><span class="wm wm-3">KAPPA&nbsp;JET</span><span class="wm wm-4">Solaris Space</span><span class="wm wm-5">MERIDIAN</span><span class="wm wm-6">orbitra</span><span class="wm wm-1">HALCYON AIR</span><span class="wm wm-3">VANTA&nbsp;MRO</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SERVICES slider (comp-7) ================= -->
+    <section class="svc">
+      <div class="svc-media">
+        <img class="is-active" src="assets/img/plane.jpg" alt="" />
+        <img src="assets/img/cnc.jpg" alt="" />
+        <img src="assets/img/engineer.jpg" alt="" />
+        <img src="assets/img/hangar.jpg" alt="" />
+      </div>
+      <div class="container svc-container">
+        <div class="svc-inner">
+          <div class="label label-light reveal-words"><i class="dot">&#9679;</i><span>Services</span></div>
+          <div class="svc-slides">
+            <div class="svc-slide is-active">
+              <div class="svc-col"><h3 class="svc-title">Additive<br />Manufacturing</h3></div>
+              <div class="svc-col"><p class="svc-desc">Laser powder-bed fusion in Ti64 and IN718 for lighter brackets and consolidated assemblies — up to 40% weight saving.</p></div>
+            </div>
+            <div class="svc-slide">
+              <div class="svc-col"><h3 class="svc-title">5-Axis<br />Precision Machining</h3></div>
+              <div class="svc-col"><p class="svc-desc">48 machining centres holding tolerances down to ±5 µm on blisks, housings and structural fittings.</p></div>
+            </div>
+            <div class="svc-slide">
+              <div class="svc-col"><h3 class="svc-title">NDT &amp;<br />Inspection</h3></div>
+              <div class="svc-col"><p class="svc-desc">CT scanning, ultrasonic, eddy-current and penetrant testing with Level-3 certified inspectors on every shift.</p></div>
+            </div>
+            <div class="svc-slide">
+              <div class="svc-col"><h3 class="svc-title">MRO &amp;<br />Lifecycle Support</h3></div>
+              <div class="svc-col"><p class="svc-desc">Repair development, overhaul and AOG response within 24 hours — anywhere our customers fly.</p></div>
+            </div>
+          </div>
+          <div class="svc-foot">
+            <a href="#contact" class="button button-light magnetic is-text-roll"><span class="text-roll" data-roll>Explore</span><i class="button-arrow"><svg viewBox="0 0 12 12"><path d="M1 6h10M6.5 1.5 11 6l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></i></a>
+            <div class="svc-progress">
+              <button type="button" class="is-active"><em>01</em><span></span></button>
+              <button type="button"><em>02</em><span></span></button>
+              <button type="button"><em>03</em><span></span></button>
+              <button type="button"><em>04</em><span></span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="svc-cursor" aria-hidden="true"><span class="svc-cursor-prev">← Prev</span><span class="svc-cursor-next">Next →</span></div>
+    </section>
+
+    <!-- ================= INSIGHTS (comp-8) ================= -->
+    <section class="news" id="insights">
+      <div class="container">
+        <div class="news-head">
+          <div>
+            <div class="label reveal-words"><i class="dot">&#9679;</i><span>Insights</span></div>
+            <h2 class="news-title split-words">From first drawing to ten thousand flight cycles.</h2>
+          </div>
+          <a href="#insights" class="button button-chevron magnetic is-text-roll"><span class="text-roll" data-roll>See All</span><i class="button-arrow"><svg viewBox="0 0 12 12"><path d="M1 6h10M6.5 1.5 11 6l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></i></a>
+        </div>
+        <div class="news-grid">
+          <a href="#insights" class="news-card reveal-up">
+            <div class="news-card-media"><img src="assets/img/blade.jpg" alt="" /></div>
+            <div class="news-card-body">
+              <span class="news-card-meta">Technology · Nov 2026</span>
+              <h3 class="title">How additive manufacturing cut our turbine bracket weight by 38%</h3>
+              <span class="news-card-icon"><svg viewBox="0 0 12 12"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span>
+            </div>
+          </a>
+          <a href="#insights" class="news-card reveal-up">
+            <div class="news-card-media"><img src="assets/img/plane.jpg" alt="" /></div>
+            <div class="news-card-body">
+              <span class="news-card-meta">Company · Oct 2026</span>
+              <h3 class="title">VELTA opens a new 22,000 m² precision plant in Bandung</h3>
+              <span class="news-card-icon"><svg viewBox="0 0 12 12"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span>
+            </div>
+          </a>
+          <a href="#insights" class="news-card reveal-up">
+            <div class="news-card-media"><img src="assets/img/space.jpg" alt="" /></div>
+            <div class="news-card-body">
+              <span class="news-card-meta">Space · Sep 2026</span>
+              <h3 class="title">Qualifying hardware for low-earth-orbit thermal cycles</h3>
+              <span class="news-card-icon"><svg viewBox="0 0 12 12"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CTA ================= -->
+    <section class="cta">
+      <div class="container">
+        <a href="#contact" class="cta-link">
+          <span class="cta-small"><i class="dot">&#9679;</i> Have a part to build?</span>
+          <span class="cta-big split-chars">Let’s make it fly.</span>
+          <span class="cta-circle"><svg viewBox="0 0 12 12"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1"/></svg></span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer" id="contact">
+    <div class="container">
+      <div class="footer-top">
+        <div class="label label-light"><i class="dot">&#9679;</i><span>Get in touch</span></div>
+        <div class="footer-cols">
+          <div class="footer-col reveal-up">
+            <span class="title">Headquarters & Engineering</span>
+            <p class="text">VELTA Aerostructures<br />Jl. Pajajaran 151<br />Bandung 40174, Indonesia</p>
+          </div>
+          <div class="footer-col reveal-up">
+            <span class="title">Production & MRO</span>
+            <p class="text">Aerospace Park Hall 7<br />31700 Blagnac<br />Toulouse, France</p>
+          </div>
+          <div class="footer-col reveal-up">
+            <span class="title">Sales & Support</span>
+            <p class="text"><a href="mailto:hello@velta.aero" class="u-link">hello@velta.aero</a><br /><a href="tel:+620000000" class="u-link">+62 22 000 0000</a><br />AOG 24/7</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-giant" aria-hidden="true"><span>VELTA</span></div>
+
+      <div class="footer-bottom">
+        <ul class="footer-legal">
+          <li><a href="#">Imprint</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Quality Policy</a></li>
+        </ul>
+        <ul class="footer-social">
+          <li><a href="#" aria-label="LinkedIn">LinkedIn</a></li>
+          <li><a href="#" aria-label="Instagram">Instagram</a></li>
+          <li><a href="#" aria-label="X">X</a></li>
+        </ul>
+        <span class="footer-copy">© 2026 VELTA Aerostructures</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="cursor is-hidden" aria-hidden="true"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="js/main.js"></script>
+  <script type="module" src="js/turbine.js"></script>
+</body>
+</html>
